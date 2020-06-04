@@ -15,8 +15,21 @@ func calc_frame():
     frame = hframes * vframes_per_side * side + action_frame
     pass
 ```
-
-## Bonus
+## Sides
+A character may be symmetrical, so it's unnecessary to have both left and right sides per action in the spritesheet. This script has a variable that takes this factor into account:
+```
+export(bool) var is_symmetrical = false
+```
+By setting left while ```is_symmetrical``` is true, ```side``` is instead set right while the sprite is flipped horizontally, thanks to the logic flow encoded within ```set_side(i)```:
+```
+if is_symmetrical:
+    if side == SIDES.LEFT:
+	side = SIDES.RIGHT
+	set_flip_h(true)
+    else:
+	set_flip_h(false)
+```
+## Action Frame Co-ordinates
 There is another variable that is a variant of ```action_frame```:
 ```
 export(Vector2) var action_frame_coord setget set_action_frame_coord
