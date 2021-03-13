@@ -1,4 +1,4 @@
-Class FourDirSheet.gd has the following variables:
+Class DirSprite in `dir_sprite.gd` has the following variables:
 ```
 tool
 
